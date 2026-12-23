@@ -50,7 +50,7 @@ By default the modern server only accepts the 2026-07-28 protocol version; chang
 `Unsupported protocol version` error listing the versions the server supports. Clients that start with an
 `initialize` handshake are not supported; serve those with the legacy server.
 
-## Experimental Server Card discovery
+## Experimental Server Cards
 
 [SEP-2127](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2127) lets clients discover
 remote MCP servers before connecting. To opt in, mount two separate servlets alongside the MCP transport:

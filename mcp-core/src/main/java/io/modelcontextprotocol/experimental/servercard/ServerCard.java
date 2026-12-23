@@ -71,8 +71,7 @@ public final class ServerCard {
 
 	/**
 	 * Return the immutable card document. Do not use documents from unknown sources for
-	 * security decisions; use {@link ServerCardDiscovery} to track the provenance of HTTP
-	 * discovery results.
+	 * security decisions.
 	 * @return the card's wire-format fields
 	 */
 	public Map<String, Object> document() {

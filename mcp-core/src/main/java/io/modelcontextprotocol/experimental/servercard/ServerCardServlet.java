@@ -70,9 +70,16 @@ public final class ServerCardServlet extends HttpServlet {
 		if (identifier == null || identifier.isBlank()) {
 			throw new IllegalArgumentException("A catalog identifier is required");
 		}
-		ServerCardDiscovery.requireHttpUri(cardUrl);
+		requireHttpUri(cardUrl);
 		return new ServerCardServlet(CATALOG_MEDIA_TYPE, Map.of("specVersion", "1.0", "entries",
 				List.of(Map.of("identifier", identifier, "type", ServerCard.MEDIA_TYPE, "url", cardUrl.toString()))));
+	}
+
+	private static void requireHttpUri(URI uri) {
+		if (uri == null || uri.getHost() == null || uri.getRawUserInfo() != null || uri.getRawFragment() != null
+				|| !("http".equalsIgnoreCase(uri.getScheme()) || "https".equalsIgnoreCase(uri.getScheme()))) {
+			throw new IllegalArgumentException("Expected an absolute HTTP(S) URL without user info or fragment");
+		}
 	}
 
 	@Override
