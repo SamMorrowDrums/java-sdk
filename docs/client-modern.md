@@ -387,6 +387,32 @@ for its `ttlMs`.
 The server's name and version are not a field of the result. Servers send them in `_meta`, under
 `io.modelcontextprotocol/serverInfo`, as an untyped map. A server may leave `_meta` out, so check for `null`.
 
+### Server Card Discovery (Experimental)
+
+Use `ServerCardDiscovery` from `io.modelcontextprotocol.experimental.servercard` to
+read a hosted SEP-2127 Server Card or discover cards listed in an AI Catalog:
+
+```java
+var discovery = new ServerCardDiscovery();
+var origin = URI.create("https://example.com");
+var fetched = discovery.fetchCard(origin.resolve("/mcp/server-card"), null);
+var catalog = discovery.fetchCatalog(origin.resolve("/.well-known/ai-catalog.json"), null)
+    .document().orElseThrow();
+var entries = discovery.discoverServerCards(catalog);
+```
+
+Each Server Card catalog entry reports either a card or an error. For conditional fetches, pass
+the previous ETag as the second argument. An empty `document()` means the server
+returned HTTP 304; retain your cached document. The SDK does not keep a cache.
+
+The default HTTP client never follows redirects. If you inject a client, extension
+information is advisory unless you explicitly confirm that redirects are disabled
+and the client reports `HttpClient.Redirect.NEVER`. Use `trustedExtensionsInfo`
+with the selected remote's URL after variable substitution. It returns information
+only for a non-redirected, same-origin HTTPS fetch. Inline catalog cards and local
+HTTP cards never establish trust. Always verify card claims against the live
+connection; the card does not replace MCP negotiation.
+
 ## Timeouts
 
 | Timeout | Bounds | Default |
